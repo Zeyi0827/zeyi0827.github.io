@@ -17,8 +17,32 @@
   <link rel="stylesheet" href="style.css" />
    <style>
     .award-card {
-      width: min(100%, 310px);
+      display: grid;
+      grid-template-columns: 204px minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+      padding: 12px 14px;
       font-family: var(--font-sans);
+    }
+
+    .award-card .award-preview {
+      padding: 4px;
+      border-radius: 8px;
+    }
+
+    .award-card .award-info h3 {
+      margin: 0 0 4px;
+    }
+
+    @media (max-width: 560px) {
+      .award-card {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .award-card .award-preview {
+        width: min(100%, 310px);
+      }
     }
 
     .award-preview {
@@ -457,7 +481,7 @@
     <section id="award" aria-labelledby="award-title">
       <h2 class="section-title" id="award-title">🏆Awards</h2>
 
-      <article class="award-card">
+      <article class="award-card content-panel">
         <a class="award-preview" id="fcn-award-preview"
            href="assets/images/fcn-2026-best-paper.jpg"
            aria-haspopup="dialog" aria-controls="fcn-award-dialog"
@@ -467,12 +491,15 @@
                width="1842" height="1280" loading="lazy" />
         </a>
 
-        <h3>Best Paper Award</h3>
-        <p>IEEE FCN 2026</p>
-        <p>
-          <a href="https://arxiv.org/abs/2607.12641"
-             target="_blank" rel="noopener noreferrer">GeoFovea-GS</a>
-        </p>
+        <div class="award-info">
+          <h3>Best Paper Award</h3>
+          <p>2026 IEEE International Conference on Future Communications and Networks (FCN)</p>
+          <p>Bologna, Italy</p>
+          <p>
+            <a href="https://arxiv.org/abs/2607.12641"
+               target="_blank" rel="noopener noreferrer">GeoFovea-GS</a>
+          </p>
+        </div>
       </article>
 
       <dialog class="award-dialog" id="fcn-award-dialog"
