@@ -15,6 +15,94 @@
   <link rel="icon" href="assets/images/favicon.ico" sizes="any" />
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon-180x180.png" />
   <link rel="stylesheet" href="style.css" />
+   <style>
+    .award-card {
+      width: min(100%, 310px);
+      font-family: var(--font-sans);
+    }
+
+    .award-preview {
+      display: block;
+      padding: 4px clamp(8px, 5vw, 22px);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      cursor: zoom-in;
+    }
+
+    .award-preview:hover {
+      border-color: var(--accent);
+    }
+
+    .award-preview:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .award-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .award-card h3 {
+      margin: 9px 0 2px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .award-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .award-dialog {
+      max-width: min(76rem, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .award-dialog:not([open]) {
+      display: none;
+    }
+
+    .award-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .award-dialog form {
+      display: flex;
+      justify-content: flex-end;
+      margin: 0 0 6px;
+    }
+
+    .award-dialog button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .award-dialog img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(100vh - 6rem);
+      max-height: calc(100dvh - 6rem);
+      margin-inline: auto;
+    }
+  </style>
 </head>
 <body>
   <main class="container">
@@ -99,6 +187,7 @@
       <a href="#publications">Selected Works</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
+      <a href="#award">Award</a>
       <a href="#activities">Activities</a>
     </nav>
 
@@ -365,6 +454,57 @@
       </ul>
     </section>
 
+    <section id="award" aria-labelledby="award-title">
+      <h2 class="section-title" id="award-title">Award</h2>
+
+      <article class="award-card">
+        <a class="award-preview" id="fcn-award-preview"
+           href="assets/images/fcn-2026-best-paper.jpg"
+           aria-haspopup="dialog" aria-controls="fcn-award-dialog"
+           aria-label="Enlarge the IEEE FCN 2026 Best Paper Award certificate">
+          <img src="assets/images/fcn-2026-best-paper.jpg"
+               alt="GeoFovea-GS Best Paper Award certificate"
+               width="1842" height="1280" loading="lazy" />
+        </a>
+
+        <h3>Best Paper Award</h3>
+        <p>IEEE FCN 2026</p>
+        <p>
+          <a href="https://arxiv.org/abs/2607.12641"
+             target="_blank" rel="noopener noreferrer">GeoFovea-GS</a>
+        </p>
+      </article>
+
+      <dialog class="award-dialog" id="fcn-award-dialog"
+              aria-label="IEEE FCN 2026 Best Paper Award certificate">
+        <form method="dialog">
+          <button type="submit" aria-label="Close certificate" autofocus>&times;</button>
+        </form>
+        <img src="assets/images/fcn-2026-best-paper.jpg"
+             alt="IEEE FCN 2026 Best Paper Award certificate for GeoFovea-GS"
+             width="1842" height="1280" loading="lazy" />
+      </dialog>
+
+      <script>
+        (() => {
+          const preview = document.getElementById("fcn-award-preview");
+          const dialog = document.getElementById("fcn-award-dialog");
+
+          if (typeof dialog.showModal !== "function") return;
+
+          preview.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            dialog.showModal();
+          });
+
+          dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) dialog.close();
+          });
+        })();
+      </script>
+    </section>
+    
     <section id="activities" aria-labelledby="activities-title">
       <h2 class="section-title" id="activities-title">Other Activities</h2>
       <div class="content-panel activity-panel">
